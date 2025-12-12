@@ -1,6 +1,6 @@
 ﻿class KaffeAutomat
 {
-    private List<Kaffe> KaffeUtvalg;
+    private readonly List<Kaffe> KaffeUtvalg;
 
     public KaffeAutomat()
     {
@@ -24,19 +24,22 @@
     public void Meny()
     {
         Console.WriteLine("Takk for at du bruker vår KaffeAutomat");
-        Console.WriteLine("1. Velg kaffe\n2. Legg til ny kaffe");
-        string? input = Console.ReadLine();
-        if (input != null)
+        Console.WriteLine("1. Velg kaffe\n2. Legg til ny kaffe\n3. Avslutt bestiling");
+        var input = Console.ReadKey();
+        switch (input.Key)
         {
-            if (input == "1")
-            {
+            case ConsoleKey.D1:
                 Console.Clear();
                 KaffeMeny();
-            } else
-            {
+                break;
+            case ConsoleKey.D2:
+                Console.Clear();
                 Console.Clear();
                 NyKaffe();
-            }
+                break;
+            case ConsoleKey.D3:
+                Environment.Exit(0);
+                break;
         }
 
     }
